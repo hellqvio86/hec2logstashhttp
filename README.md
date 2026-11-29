@@ -9,6 +9,11 @@
 
 `hec2logstashhttp` is a small Go service that provides a Splunk HEC-compatible HTTP endpoint for senders like Home Assistant and forwards events to Logstash HTTP input.
 
+> [!NOTE]
+> **OpenSearch Data Prepper alternative:** Starting with **OpenSearch Data Prepper 2.17+**, Data Prepper provides a native [`splunk_hec`](https://opensearch.org/docs/latest/data-prepper/pipelines/configuration/sources/splunk-hec/) source plugin (with TLS, token auth, `/services/collector/health`, and indexer acknowledgements). If you are using Data Prepper to ingest into OpenSearch, you can use `splunk_hec` directly without this shim.
+>
+> Logstash itself (`logstash-input-http`) still only replies with plain text `ok` (or `204`) and does not natively implement Splunk HEC token validation or response semantics, so `hec2logstashhttp` remains useful when ingesting directly through Logstash.
+
 ## Disclaimer
 
 This project is an independent community effort and is not affiliated with, endorsed by, or sponsored by Splunk or Elastic.
